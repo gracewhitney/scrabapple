@@ -55,7 +55,12 @@
               </li>
             {% else %}
               <li class="nav-item d-grid d-sm-inline-block">
-                <a href="{% url 'social:begin' 'google-oauth2' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" class="btn btn-primary navbar-btn me-sm-1 mb-1 mb-sm-0">Log in with Google</a>
+                <form action="{% url 'social:begin' 'google-oauth2' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" method="post" class="d-flex d-sm-inline flex-column me-sm-1 mb-1 mb-sm-0">
+                  {% csrf_token %}
+                  <button type="submit" class="btn btn-primary navbar-btn">
+                    Log in with Google
+                  </button>
+                </form>
                 <a href="{% url 'login' %}{% if request.GET.next %}?next={{ request.GET.next }}{% endif %}" class="btn btn-secondary navbar-btn">Log in by email</a>
               </li>
             {% endif %}

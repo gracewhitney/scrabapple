@@ -6,9 +6,7 @@
     "@babel/plugin-transform-react-jsx": "~7.16.7",
     "bootstrap": "^5.1.1",
     "bootstrap-icons": "^1.11.2",
-    "django-react-loader": "^0.1.7",
     "lodash": "^4.17.21",
-    "nwb": "^0.25.2",
     "rdndmb-html5-to-touch": "^8.0.3",
     "react": "^16.13.1",
     "react-dnd": "^16.0.1",
@@ -19,8 +17,8 @@
     "webpack-bundle-tracker": "^0.4.3"
   },
   "scripts": {
-    "dev": "node_modules/nwb/lib/bin/nwb.js serve",
-    "build": "node_modules/nwb/lib/bin/nwb.js build --no-vendor"
+    "dev": "webpack --watch",
+    "build": "webpack"
   },
   "eslintConfig": {
     "extends": [
@@ -42,6 +40,10 @@
   },
   "devDependencies": {
     "@babel/plugin-transform-nullish-coalescing-operator": "^7.23.4",
-    "@babel/plugin-transform-optional-chaining": "^7.23.4"
+    "@babel/plugin-transform-optional-chaining": "^7.23.4",
+    "baseline-browser-mapping": "^2.11.24",
+    "django-react-loader": "^1.0.2",
+    "webpack": "^5.111.0",
+    "webpack-cli": "^7.2.3"
   }
 }
