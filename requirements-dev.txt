@@ -199,6 +199,7 @@ oauthlib==3.3.1
 packaging==26.3
     # via
     #   build
+    #   virtualenv
     #   wheel
 parso==0.8.7
     # via
@@ -260,7 +261,7 @@ python-dateutil==2.9.0.post0
     # via
     #   -c requirements.txt
     #   botocore
-python-discovery==1.6.0
+python-discovery==1.9.9
     # via virtualenv
 python3-openid==3.2.0
     # via
@@ -337,7 +338,7 @@ urllib3==2.8.0
     #   ec2-metadata
     #   requests
     #   sentry-sdk
-virtualenv==21.7.10
+virtualenv==21.14.13
     # via pre-commit
 wcwidth==0.8.3
     # via
