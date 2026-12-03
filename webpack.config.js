@@ -1,7 +1,7 @@
 const path = require('path')
+const webpack = require('webpack')
 const BundleTracker = require('webpack-bundle-tracker')
 
-const DjangoReactLoader = require('django-react-loader');
 /**
  * Entry point configuration.
  *
@@ -15,59 +15,73 @@ const ENTRIES = {
   UpwordsGame: './src/Pages/UpwordsGame.js',
 }
 
-const SHARED_ENTRIES = []
-
-/**
- * nwb config
- */
-module.exports = function({command}) {
-
+module.exports = function(env, argv) {
   /* Set config */
+  const dev = argv.mode === 'development'
   const config = {
-    config(webpackConfig) {
-
-      // Set new entry configuration
-      webpackConfig.entry = {}
-      Object.keys(ENTRIES).forEach((entryKey) => {
-        webpackConfig.entry[entryKey] = [...SHARED_ENTRIES, ENTRIES[entryKey]]
-      })
-      return webpackConfig
+    mode: argv.mode === dev ? "development" : "production",
+    context: __dirname,
+    output: {
+      filename: '[name].js',
+      chunkFilename: '[name].js',
+      path: path.resolve('./static/webpack_bundles/'),
+      publicPath: '/static/webpack_bundles/',
     },
-    extra: {
-      output: {
-        filename: '[name].js',
-        chunkFilename: '[name].js',
-        path: path.resolve('./static/webpack_bundles/'),
-      },
-      module: {
-        rules: [
-          {
-            test: /\.js$/,
-            exclude: /node_modules/,
-            loader: DjangoReactLoader,
-          },
-          {
-            test: /dnd/,
-            loader: 'babel-loader',
-            options: {
-              babelrc: false,
-              cacheDirectory: true,
-              plugins: [
-                "@babel/plugin-transform-nullish-coalescing-operator",
-                "@babel/plugin-transform-optional-chaining"
+    entry: ENTRIES,
+    optimization: {
+      runtimeChunk: 'single',
+    },
+    module: {
+      rules: [
+        {
+          test: /\.js$/,
+          loader: 'babel-loader',
+          options: {
+            babelrc: false,
+            cacheDirectory: true,
+            presets: [
+              [
+                '@babel/preset-env',
+                {
+                  targets: '>0.2%, not dead, not op_mini all',  // Query of supported browsers
+                  corejs: 3.39,
+                  exclude: ['transform-typeof-symbol']
+                }
               ],
-              presets: [
-                ['@babel/preset-env', { targets: "defaults" }]
-              ]
-            }
+              [
+                '@babel/preset-react',
+                { development: true } // this lets us see line numbers and file sources
+              ],
+            ],
           }
-        ],
-      },
-      plugins: [
-        new BundleTracker({filename: './webpack-stats.json'}),
+        },
+        {
+          test: /\.js$/,
+          exclude: /node_modules/,
+          options: {
+            entries: ENTRIES,
+          },
+          loader: 'django-react-loader',
+        },
       ],
     },
-    publicPath: '/static/webpack_bundles/',
+    plugins: [
+      new BundleTracker({path: __dirname, filename: './webpack-stats.json'}),
+    ],
+  }
+  if (dev) {
+    config.plugins.push(
+      new webpack.NoEmitOnErrorsPlugin({})
+    )
+    config.optimization.emitOnErrors = true
+    config.devServer = {
+      client: {
+        overlay: false        // Disables a full screen warning overlay
+      },
+      headers: {
+        'Cross-Origin-Resource-Policy': 'cross-origin',
+      },
+    }
   }
   return config
 }
