@@ -153,7 +153,7 @@ social-auth-app-django==6.0.1
     # via -r requirements.in
 social-auth-core==5.1.0
     # via social-auth-app-django
-soupsieve==2.9.2
+soupsieve==4.0
     # via beautifulsoup4
 sqlparse==0.6.0
     # via django
