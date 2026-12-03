@@ -42,7 +42,7 @@ To run the frontend with hotloading React assets:
 1. Set `WEBPACK_LOADER_HOTLOAD=True` in `config/.env`
 2. Run the following (in addition to `manage.py runserver_plus`):
     ```bash
-    node_modules/nwb/lib/bin/nwb.js serve
+    npm run dev
     ```
 
 To make a static build of the frontend (such as when doing development on
@@ -50,7 +50,7 @@ non-React parts of the codebase):
 1. Set `WEBPACK_LOADER_HOTLOAD=False` in `config/.env`
 2. Run the following:
     ```bash
-    node_modules/nwb/lib/bin/nwb.js build --no-vendor
+    npm run build
     ```
 
 To access the database:

@@ -28,7 +28,7 @@ env = environ.Env(
     # site have a "deny all" robots.txt and a non-production warning on all pages
     PRODUCTION=(bool, True),
 
-    # Set to True to use JavaScript assets served on localhost:3000 via `nwb serve`
+    # Set to True to use JavaScript assets served on localhost:3000 via `npm run dev`
     WEBPACK_LOADER_HOTLOAD=(bool, False),
 
     # Set to configure AWS SES to run in a region other than us-east-1
