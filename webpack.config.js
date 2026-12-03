@@ -22,8 +22,8 @@ module.exports = function(env, argv) {
     mode: argv.mode === dev ? "development" : "production",
     context: __dirname,
     output: {
-      filename: '[name].js',
-      chunkFilename: '[name].js',
+      filename: '[name]-[contenthash].js',
+      chunkFilename: '[name]-[contenthash].js',
       path: path.resolve('./static/webpack_bundles/'),
       publicPath: '/static/webpack_bundles/',
     },
