@@ -124,6 +124,7 @@ class GameTurnView(GamePermissionMixin, View):
         turn_data = json.loads(request.body.decode())
         calculator = get_calculator(self.game)
         with transaction.atomic():
+            self.game_player = GamePlayer.objects.select_for_update().get(id=self.game_player.id)
             try:
                 cleaned_turn_data = calculator.validate_turn(turn_data, self.game_player)
                 turn = calculator.do_turn(cleaned_turn_data, self.game_player)
@@ -165,9 +166,11 @@ class GameTurnIndexView(GamePermissionMixin, View):
 class UpdateRackView(GamePermissionMixin, View):
     def post(self, request, *args, **kwargs):
         rack = json.loads(request.body.decode())
-        if Counter(rack) != Counter(self.game_player.rack):
-            return JsonResponse(status=400, data={"error": "Rack does not match."})
-        self.game_player.update(rack=rack)
+        with transaction.atomic():
+            game_player = GamePlayer.objects.select_for_update().get(id=self.game_player.id)
+            if Counter(rack) != Counter(game_player.rack):
+                return JsonResponse(status=400, data={"error": "Rack does not match."})
+            game_player.update(rack=rack)
         return JsonResponse(data={"message": "Rack successfully updated."})
 
 
