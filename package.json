@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "dependencies": {
-    "@babel/preset-react": "^8.1.5",
     "bootstrap": "^5.1.1",
     "bootstrap-icons": "^1.11.2",
     "lodash": "^4.17.21",
@@ -41,6 +40,7 @@
   "devDependencies": {
     "@babel/plugin-transform-runtime": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
+    "@babel/preset-react": "^8.1.5",
     "babel-loader": "^10.1.1",
     "baseline-browser-mapping": "^2.11.24",
     "django-react-loader": "^1.0.2",
