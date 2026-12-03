@@ -50,7 +50,7 @@ module.exports = function(env, argv) {
               ],
               [
                 '@babel/preset-react',
-                { development: true } // this lets us see line numbers and file sources
+                { development: dev } // this lets us see line numbers and file sources
               ],
             ],
           }
