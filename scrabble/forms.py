@@ -60,11 +60,11 @@ class CreateGameForm(EditGameForm):
     player_3_email = forms.EmailField(required=False)
     player_4_email = forms.EmailField(required=False)
 
-    def __init__(self, *args, user, **kwargs):
+    def __init__(self, *args, request, **kwargs):
         super().__init__(*args, **kwargs)
-        self.user = user
+        self.user = request.user
         for field in ["player_2_email", "player_3_email", "player_4_email"]:
-            self.fields[field].widget = EmailAutocompleteWidget(user=user)
+            self.fields[field].widget = EmailAutocompleteWidget(request=request)
         self.helper.layout = Layout(
             Div(
                 Field("game_type", v_model="game_type"),

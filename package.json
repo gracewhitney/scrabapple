@@ -13,7 +13,7 @@
     "react-dnd-multi-backend": "^8.0.3",
     "react-dnd-touch-backend": "^16.0.1",
     "react-dom": "^18.0.0",
-    "webpack-bundle-tracker": "^0.4.3"
+    "webpack-bundle-tracker": "^1.0.0"
   },
   "scripts": {
     "dev": "webpack serve --port 3000 --mode=development",

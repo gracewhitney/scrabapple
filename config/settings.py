@@ -291,15 +291,16 @@ INTERNAL_IPS = ["127.0.0.1"]
 if DEBUG_TOOLBAR:
     MIDDLEWARE.append("debug_toolbar.middleware.DebugToolbarMiddleware")
 
+WEBPACK_LOADER = {
+    "DEFAULT": {
+        "SKIP_COMMON_CHUNKS": True,
+    }
+}
 
 if DEBUG:
     WEBPACK_LOADER_HOTLOAD = env("WEBPACK_LOADER_HOTLOAD")
     if WEBPACK_LOADER_HOTLOAD:
-        WEBPACK_LOADER = {
-            "DEFAULT": {
-                "LOADER_CLASS": "config.webpack_loader.DynamicWebpackLoader"
-            }
-        }
+        WEBPACK_LOADER["DEFAULT"]["LOADER_CLASS"] = "config.webpack_loader.DynamicWebpackLoader"
 
 
 SENTRY_DSN = env("SENTRY_DSN")
