@@ -343,7 +343,7 @@ wcwidth==0.9.5
     # via
     #   -c requirements.txt
     #   prompt-toolkit
-werkzeug==3.1.8
+werkzeug==3.1.9
     # via -r requirements-dev.in
 wheel==0.48.0
     # via pip-tools
