@@ -116,8 +116,7 @@ class BaseGameCalculator:
             exchanged_tiles = turn_data["exchanged_tiles"]
             new_tiles = self.game.draw_tiles(len(exchanged_tiles))
             for tile in exchanged_tiles:
-                rack_index = game_player.rack.index(tile)
-                game_player.rack.pop(rack_index)
+                game_player.rack.remove(tile)
                 self.game.letter_bag.append(tile)
             game_player.rack.extend(new_tiles)
         elif turn_action == TurnAction.forfeit:
@@ -140,8 +139,7 @@ class BaseGameCalculator:
             played_letters = [tile['tile'] for tile in played_tiles]
             new_tiles = self.game.draw_tiles(len(played_letters))
             for tile in played_letters:
-                rack_index = game_player.rack.index(tile[0])
-                game_player.rack.pop(rack_index)
+                game_player.rack.remove(tile[0])
             game_player.rack.extend(new_tiles)
             GameBoard(self.game.board).update_board(played_tiles)
         else:
@@ -278,6 +276,8 @@ class BaseGameCalculator:
                     used_tiles.append(play['tile'][0])
             elif turn.turn_action == TurnAction.exchange:
                 used_tiles = turn.turn_data["exchanged_tiles"]
+                for tile in used_tiles:
+                    self.game.letter_bag.remove(tile)
             new_tile_counts = Counter(game_player.rack) - (Counter(turn.rack_before_turn) - Counter(used_tiles))
             for letter, count in new_tile_counts.items():
                 self.game.letter_bag.extend([letter for _ in range(count)])
